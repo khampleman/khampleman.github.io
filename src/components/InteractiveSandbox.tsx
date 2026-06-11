@@ -39,36 +39,25 @@ export const InteractiveSandbox: React.FC<InteractiveSandboxProps> = ({ title, s
   useEffect(() => {
     if (!containerRef.current) return;
     
-    let isMounted = true;
-    containerRef.current.innerHTML = ''; // Clear just in case
+    // Clear any existing children just in case
+    containerRef.current.innerHTML = '';
     
-    // Wrap the sketch to prevent async execution if unmounted
-    const wrappedSketch = (p: p5) => {
-      sketch(p, stateRef);
-      
-      const originalSetup = p.setup;
-      p.setup = () => {
-        if (!isMounted) return;
-        if (originalSetup) originalSetup();
-      };
-      
-      const originalDraw = p.draw;
-      p.draw = () => {
-        if (!isMounted) {
-          p.noLoop();
-          return;
-        }
-        if (originalDraw) originalDraw();
-      };
-    };
+    // Create a unique wrapper node for this specific p5 instance.
+    // If React StrictMode double-invokes this, the cleanup function will
+    // completely remove this node from the DOM, so any asynchronously
+    // created canvases by the 'ghost' p5 instance will never be seen.
+    const sketchNode = document.createElement('div');
+    sketchNode.style.width = '100%';
+    sketchNode.style.display = 'flex';
+    sketchNode.style.justifyContent = 'center';
+    containerRef.current.appendChild(sketchNode);
 
-    p5Instance.current = new p5(wrappedSketch, containerRef.current);
+    p5Instance.current = new p5((p: p5) => sketch(p, stateRef), sketchNode);
     
     return () => {
-      isMounted = false;
       p5Instance.current?.remove();
-      if (containerRef.current) {
-        containerRef.current.innerHTML = '';
+      if (containerRef.current && sketchNode.parentNode === containerRef.current) {
+        containerRef.current.removeChild(sketchNode);
       }
     };
   }, [sketch]);

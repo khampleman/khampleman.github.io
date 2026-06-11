@@ -107,3 +107,11 @@ Every time the user adjusts the slider, the value in `stateRef.current['myParamN
 The layout logic is primarily handled in `src/index.css`. 
 - Wrap text content in `<article className="reading-column">` to keep line lengths readable.
 - If you need to add custom styles for new interactive elements, add them to `src/index.css` or create a new CSS module.
+
+---
+
+## 5. Development Configuration
+The project's build tools have been streamlined to eliminate friction during rapid prototyping:
+- **Relaxed Linting**: Strict TypeScript rules (like `noUnusedLocals` and `noUnusedParameters`) and pedantic ESLint rules (like `@typescript-eslint/no-unused-vars` and `@typescript-eslint/no-explicit-any`) have been turned off in `tsconfig.app.json` and `eslint.config.js`. This allows you to leave variables unused or temporarily rely on `any` while drafting new simulations.
+- **Consolidated Styles**: Unused Vite/React boilerplate has been deleted. All core styling resides purely in `src/index.css`.
+- **Deployment Ready**: `vite.config.ts` is pre-configured with `base: '/khampleman.github.io/'` to ensure static assets resolve correctly when deployed to GitHub Pages.

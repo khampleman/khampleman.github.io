@@ -129,7 +129,13 @@ a:hover {
   align-items: center;
   background-color: #fafafa;
   border-bottom: 1px solid var(--border-color);
-  padding: 1rem;
+  padding: 0;
+}
+
+.sandbox-canvas-wrapper canvas {
+  width: 100% !important;
+  height: auto !important;
+  display: block;
 }
 
 .sandbox-controls {
