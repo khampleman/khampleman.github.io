@@ -37,12 +37,39 @@ export const InteractiveSandbox: React.FC<InteractiveSandboxProps> = ({ title, s
   }, [controlState]);
 
   useEffect(() => {
-    if (containerRef.current) {
-      p5Instance.current = new p5((p: p5) => sketch(p, stateRef), containerRef.current);
-    }
+    if (!containerRef.current) return;
+    
+    let isMounted = true;
+    containerRef.current.innerHTML = ''; // Clear just in case
+    
+    // Wrap the sketch to prevent async execution if unmounted
+    const wrappedSketch = (p: p5) => {
+      sketch(p, stateRef);
+      
+      const originalSetup = p.setup;
+      p.setup = () => {
+        if (!isMounted) return;
+        if (originalSetup) originalSetup();
+      };
+      
+      const originalDraw = p.draw;
+      p.draw = () => {
+        if (!isMounted) {
+          p.noLoop();
+          return;
+        }
+        if (originalDraw) originalDraw();
+      };
+    };
+
+    p5Instance.current = new p5(wrappedSketch, containerRef.current);
     
     return () => {
+      isMounted = false;
       p5Instance.current?.remove();
+      if (containerRef.current) {
+        containerRef.current.innerHTML = '';
+      }
     };
   }, [sketch]);
 

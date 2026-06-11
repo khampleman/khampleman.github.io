@@ -90,7 +90,6 @@ a:hover {
 
 .sidebar-menu a.active, .sidebar-menu a:hover {
   color: var(--accent-color);
-  font-weight: 500;
 }
 
 .content-container {

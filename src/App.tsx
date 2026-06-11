@@ -1,13 +1,21 @@
-
+import { useState } from 'react';
 import { Sidebar } from './components/Sidebar';
-import { Chapter1 } from './chapters/Chapter1';
+import { Part1 } from './chapters/Part1';
+import { Part2 } from './chapters/Part2';
+import { Part3 } from './chapters/Part3';
+import { Part4 } from './chapters/Part4';
 
 function App() {
+  const [currentView, setCurrentView] = useState('1.1');
+
   return (
     <div className="app-container">
-      <Sidebar />
+      <Sidebar currentView={currentView} setCurrentView={setCurrentView} />
       <main className="content-container">
-        <Chapter1 />
+        {currentView.startsWith('1') && <Part1 currentView={currentView} />}
+        {currentView.startsWith('2') && <Part2 currentView={currentView} />}
+        {currentView.startsWith('3') && <Part3 currentView={currentView} />}
+        {currentView.startsWith('4') && <Part4 currentView={currentView} />}
       </main>
     </div>
   );
