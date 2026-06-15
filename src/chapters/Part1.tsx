@@ -2,6 +2,7 @@ import React from 'react';
 import { MathComponent } from '../components/Math';
 import { InteractiveSandbox } from '../components/InteractiveSandbox';
 import { placeholderSketch } from '../sketches/placeholderSketch';
+import { collisionSketch } from '../sketches/collisionSketch';
 
 interface PartProps {
   currentView: string;
@@ -23,8 +24,8 @@ export const Part1: React.FC<PartProps> = ({ currentView }) => {
           <MathComponent display math="E = mc^2" />
           <InteractiveSandbox 
             title="1.1 Simulation"
-            sketch={placeholderSketch}
-            controls={[{ name: "dummyValue", label: "Dummy Value", min: 0, max: 100, step: 1, defaultValue: 50 }]}
+            sketch={collisionSketch}
+            controls={[]}
           />
         </section>
       )}
