@@ -116,7 +116,11 @@ export const collisionSketch = (p: p5, stateRef: React.MutableRefObject<Record<s
         dv1: dv1.copy(),
         dv2: p5.Vector.mult(dv2_magnitude, -1) 
       };
-      pauseTimer = 90; 
+      
+      let doPause = stateRef.current.pauseOnCollision ?? true;
+      if (doPause) {
+        pauseTimer = 90; 
+      }
 
       // Spatial Resolution
       let overlap = (p1.r + p2.r) - distance;
@@ -132,13 +136,25 @@ export const collisionSketch = (p: p5, stateRef: React.MutableRefObject<Record<s
     let planeLength = 120;
     let vScale = 15; 
     
+    let doPlane = stateRef.current.showPlane ?? true;
+    let doVectors = stateRef.current.showVectors ?? true;
+    
     // 1. Draw Collision Plane
-    p.stroke(colorPlane);
-    p.strokeWeight(3);
-    p.line(
-      m.x - t.x * planeLength, m.y - t.y * planeLength,
-      m.x + t.x * planeLength, m.y + t.y * planeLength
-    );
+    if (doPlane) {
+      p.stroke(colorPlane);
+      p.strokeWeight(3);
+      p.line(
+        m.x - t.x * planeLength, m.y - t.y * planeLength,
+        m.x + t.x * planeLength, m.y + t.y * planeLength
+      );
+      
+      p.fill(colorText);
+      p.noStroke();
+      p.textSize(20);
+      p.textStyle(p.BOLD);
+      p.textAlign(p.CENTER, p.BOTTOM);
+      p.text("Collision Plane", m.x - t.x * (planeLength/1.5), m.y - t.y * (planeLength/1.5) - 10);
+    }
     
     function drawArrow(base: p5.Vector, vec: p5.Vector, myColor: string, weight: number) {
       p.push();
@@ -155,25 +171,22 @@ export const collisionSketch = (p: p5, stateRef: React.MutableRefObject<Record<s
     }
 
     // 2. Draw Components and Final Velocities
-    drawArrow(data.p1Pos, data.dv1, colorDv, 3);
-    drawArrow(data.p2Pos, data.dv2, colorDv, 3);
-    drawArrow(data.p1Pos, data.v1Final, colorVFinal, 3);
-    drawArrow(data.p2Pos, data.v2Final, colorVFinal, 3);
+    if (doVectors) {
+      drawArrow(data.p1Pos, data.dv1, colorDv, 3);
+      drawArrow(data.p2Pos, data.dv2, colorDv, 3);
+      drawArrow(data.p1Pos, data.v1Final, colorVFinal, 3);
+      drawArrow(data.p2Pos, data.v2Final, colorVFinal, 3);
 
-    // --- UI Labels ---
-    p.fill(colorText);
-    p.noStroke();
-    p.textSize(20);
-    p.textStyle(p.BOLD);
-    p.textAlign(p.CENTER, p.BOTTOM);
-    p.text("Collision Plane", m.x - t.x * (planeLength/1.5), m.y - t.y * (planeLength/1.5) - 10);
-    
-    // Legend
-    p.textAlign(p.LEFT, p.TOP);
-    p.fill(colorVFinal);
-    p.text("Final Velocity Vector", 15, 15);
-    p.fill(colorDv);
-    p.text("Normal Component (\u0394v)", 15, 35);
+      // Legend
+      p.noStroke();
+      p.textSize(20);
+      p.textStyle(p.BOLD);
+      p.textAlign(p.LEFT, p.TOP);
+      p.fill(colorVFinal);
+      p.text("Final Velocity Vector", 15, 15);
+      p.fill(colorDv);
+      p.text("Normal Component (\u0394v)", 15, 35);
+    }
   }
 
   class Particle {

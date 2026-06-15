@@ -19,10 +19,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentView, setCurrentView })
         <li>
           <strong>Part I: Kinetic Theory of Gases</strong>
           <ul>
-            <li><a href="#1.1" className={currentView === '1.1' ? 'active' : ''} onClick={(e) => navigate(e, '1.1')}>1.1 2D Elastic Collisions and Macroscopic Pressure</a></li>
-            <li><a href="#1.2" className={currentView === '1.2' ? 'active' : ''} onClick={(e) => navigate(e, '1.2')}>1.2 The Equipartition Theorem and the Ideal Gas Law</a></li>
-            <li><a href="#1.3" className={currentView === '1.3' ? 'active' : ''} onClick={(e) => navigate(e, '1.3')}>1.3 Internal Energy and the First Law of Thermodynamics</a></li>
-            <li><a href="#1.4" className={currentView === '1.4' ? 'active' : ''} onClick={(e) => navigate(e, '1.4')}>1.4 Specific Heat at Constant Volume and Pressure</a></li>
+            <li><a href="#1.1" className={currentView === '1.1' ? 'active' : ''} onClick={(e) => navigate(e, '1.1')}>1.1 2D Elastic Collisions</a></li>
+            <li><a href="#1.2" className={currentView === '1.2' ? 'active' : ''} onClick={(e) => navigate(e, '1.2')}>1.2 Pressure and the Ideal Gas Law</a></li>
+            <li><a href="#1.3" className={currentView === '1.3' ? 'active' : ''} onClick={(e) => navigate(e, '1.3')}>1.3 The First Law of Thermodynamics</a></li>
+            <li><a href="#1.4" className={currentView === '1.4' ? 'active' : ''} onClick={(e) => navigate(e, '1.4')}>1.4 Specific Heats for a 2D Monatomic Gas</a></li>
           </ul>
         </li>
         <li>

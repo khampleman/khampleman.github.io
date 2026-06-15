@@ -2,17 +2,19 @@ import { useRef, useEffect, useState } from 'react';
 import p5 from 'p5';
 
 export interface Control {
+  type?: 'range' | 'checkbox';
   name: string;
   label: string;
-  min: number;
-  max: number;
-  step: number;
-  defaultValue: number;
+  min?: number;
+  max?: number;
+  step?: number;
+  defaultValue: number | boolean;
+  dependsOn?: string;
 }
 
 interface InteractiveSandboxProps {
   title: string;
-  sketch: (p: p5, stateRef: React.MutableRefObject<Record<string, number>>) => void;
+  sketch: (p: p5, stateRef: React.MutableRefObject<Record<string, any>>) => void;
   controls: Control[];
 }
 
@@ -21,8 +23,8 @@ export const InteractiveSandbox: React.FC<InteractiveSandboxProps> = ({ title, s
   const p5Instance = useRef<p5 | null>(null);
   
   // Initialize state with default values
-  const [controlState, setControlState] = useState<Record<string, number>>(() => {
-    const initialState: Record<string, number> = {};
+  const [controlState, setControlState] = useState<Record<string, any>>(() => {
+    const initialState: Record<string, any> = {};
     controls.forEach(c => {
       initialState[c.name] = c.defaultValue;
     });
@@ -62,7 +64,7 @@ export const InteractiveSandbox: React.FC<InteractiveSandboxProps> = ({ title, s
     };
   }, [sketch]);
 
-  const handleControlChange = (name: string, value: number) => {
+  const handleControlChange = (name: string, value: any) => {
     setControlState(prev => ({
       ...prev,
       [name]: value
@@ -74,22 +76,46 @@ export const InteractiveSandbox: React.FC<InteractiveSandboxProps> = ({ title, s
       <div className="sandbox-canvas-wrapper" ref={containerRef}></div>
       <div className="sandbox-controls">
         <h4>{title}</h4>
-        {controls.map(control => (
-          <div className="control-group" key={control.name}>
-            <label>
-              <span>{control.label}</span>
-              <span>{controlState[control.name]}</span>
-            </label>
-            <input
-              type="range"
-              min={control.min}
-              max={control.max}
-              step={control.step}
-              value={controlState[control.name]}
-              onChange={(e) => handleControlChange(control.name, parseFloat(e.target.value))}
-            />
+        {controls.filter(c => !c.type || c.type === 'range').map(control => {
+          const isDisabled = control.dependsOn ? !controlState[control.dependsOn] : false;
+          
+          return (
+            <div className={`control-group ${isDisabled ? 'disabled' : ''}`} key={control.name}>
+              <label>
+                <span>{control.label}</span>
+                <span>{String(controlState[control.name])}</span>
+              </label>
+              <input
+                type="range"
+                min={control.min}
+                max={control.max}
+                step={control.step}
+                value={controlState[control.name] as number}
+                disabled={isDisabled}
+                onChange={(e) => handleControlChange(control.name, parseFloat(e.target.value))}
+              />
+            </div>
+          );
+        })}
+        
+        {controls.filter(c => c.type === 'checkbox').length > 0 && (
+          <div className="checkbox-controls-row">
+            {controls.filter(c => c.type === 'checkbox').map(control => {
+              const isDisabled = control.dependsOn ? !controlState[control.dependsOn] : false;
+              return (
+                <label key={control.name} className={`checkbox-label ${isDisabled ? 'disabled' : ''}`}>
+                  <input
+                    type="checkbox"
+                    checked={controlState[control.name] as boolean}
+                    disabled={isDisabled}
+                    onChange={(e) => handleControlChange(control.name, e.target.checked)}
+                  />
+                  <span>{control.label}</span>
+                </label>
+              );
+            })}
           </div>
-        ))}
+        )}
       </div>
     </div>
   );
