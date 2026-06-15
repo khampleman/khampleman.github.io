@@ -9,13 +9,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentView, setCurrentView })
   const navigate = (e: React.MouseEvent, view: string) => {
     e.preventDefault();
     setCurrentView(view);
-    // Smooth scroll to the section if it is on the page
-    setTimeout(() => {
-      const el = document.getElementById(view);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
-    }, 0);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (

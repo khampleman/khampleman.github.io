@@ -8,13 +8,31 @@ export const collisionSketch = (p: p5, stateRef: React.MutableRefObject<Record<s
   let pauseTimer = 0;
   let collisionData: any = null;
 
+  // --- Theme Colors ---
+  let colorBg: string = '#f4f4f0';
+  let colorParticle: string = '#0055aa';
+  let colorPlane: string = '#b5b5ac';
+  let colorVFinal: string = '#93c5fd';
+  let colorDv: string = '#c0392b';
+  let colorText: string = '#111111';
+
   p.setup = () => {
     p.createCanvas(800, 400);
+    
+    // Extract theme colors from CSS variables
+    let style = getComputedStyle(document.documentElement);
+    colorBg = style.getPropertyValue('--sidebar-bg').trim() || colorBg;
+    colorParticle = style.getPropertyValue('--accent-color').trim() || colorParticle;
+    colorPlane = style.getPropertyValue('--sim-plane').trim() || colorPlane;
+    colorVFinal = style.getPropertyValue('--accent-muted').trim() || colorVFinal;
+    colorDv = style.getPropertyValue('--sim-vector-dv').trim() || colorDv;
+    colorText = style.getPropertyValue('--text-color').trim() || colorText;
+
     resetSimulation();
   };
 
   p.draw = () => {
-    p.background('#FAFAFA');
+    p.background(colorBg);
 
     if (pauseTimer > 0) {
       pauseTimer--;
@@ -115,7 +133,7 @@ export const collisionSketch = (p: p5, stateRef: React.MutableRefObject<Record<s
     let vScale = 15; 
     
     // 1. Draw Collision Plane
-    p.stroke('#FF3366');
+    p.stroke(colorPlane);
     p.strokeWeight(3);
     p.line(
       m.x - t.x * planeLength, m.y - t.y * planeLength,
@@ -137,13 +155,13 @@ export const collisionSketch = (p: p5, stateRef: React.MutableRefObject<Record<s
     }
 
     // 2. Draw Components and Final Velocities
-    drawArrow(data.p1Pos, data.dv1, '#FF8C00', 3);
-    drawArrow(data.p2Pos, data.dv2, '#FF8C00', 3);
-    drawArrow(data.p1Pos, data.v1Final, '#00CCFF', 3);
-    drawArrow(data.p2Pos, data.v2Final, '#00CCFF', 3);
+    drawArrow(data.p1Pos, data.dv1, colorDv, 3);
+    drawArrow(data.p2Pos, data.dv2, colorDv, 3);
+    drawArrow(data.p1Pos, data.v1Final, colorVFinal, 3);
+    drawArrow(data.p2Pos, data.v2Final, colorVFinal, 3);
 
     // --- UI Labels ---
-    p.fill(50);
+    p.fill(colorText);
     p.noStroke();
     p.textSize(20);
     p.textStyle(p.BOLD);
@@ -152,9 +170,9 @@ export const collisionSketch = (p: p5, stateRef: React.MutableRefObject<Record<s
     
     // Legend
     p.textAlign(p.LEFT, p.TOP);
-    p.fill('#00CCFF');
+    p.fill(colorVFinal);
     p.text("Final Velocity Vector", 15, 15);
-    p.fill('#FF8C00');
+    p.fill(colorDv);
     p.text("Normal Component (\u0394v)", 15, 35);
   }
 
@@ -174,7 +192,7 @@ export const collisionSketch = (p: p5, stateRef: React.MutableRefObject<Record<s
     }
 
     show() {
-      p.fill('#0055aa');
+      p.fill(colorParticle);
       p.noStroke();
       p.circle(this.pos.x, this.pos.y, this.r * 2);
     }

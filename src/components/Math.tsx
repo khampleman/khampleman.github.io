@@ -14,6 +14,8 @@ export const MathComponent: React.FC<MathProps> = ({ math, display = false }) =>
       katex.render(math, containerRef.current, {
         displayMode: display,
         throwOnError: false,
+        trust: true,
+        strict: false
       });
     }
   }, [math, display]);
