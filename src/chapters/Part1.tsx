@@ -3,6 +3,7 @@ import { MathComponent } from '../components/Math';
 import { InteractiveSandbox } from '../components/InteractiveSandbox';
 import { placeholderSketch } from '../sketches/placeholderSketch';
 import { collisionSketch } from '../sketches/collisionSketch';
+import { idealGasSketch } from '../sketches/idealGasSketch';
 
 interface PartProps {
   currentView: string;
@@ -139,8 +140,11 @@ export const Part1: React.FC<PartProps> = ({ currentView }) => {
 
           <InteractiveSandbox
             title="1.2 Simulation"
-            sketch={placeholderSketch}
-            controls={[{ name: "dummyValue", label: "Dummy Value", min: 0, max: 100, step: 1, defaultValue: 50 }]}
+            sketch={idealGasSketch}
+            controls={[
+              { name: "volume", label: "Volume (Box Size)", min: 150, max: 400, step: 1, defaultValue: 350 },
+              { name: "particles", label: "Number of Particles", min: 10, max: 1000, step: 10, defaultValue: 500 }
+            ]}
           />
         </section>
       )}
